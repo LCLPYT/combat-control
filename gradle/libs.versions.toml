@@ -1,21 +1,20 @@
 [versions]
-minecraft = "26.3"
-fabric-api = "0.160.5+26.3"
-fabric-loader = "0.19.5"
-fabric-loom = "1.17-SNAPSHOT"
+minecraft = "26.4"
+fabric-api = "0.169.3+26.4"
+fabric-loader = "0.20.1"
+fabric-loom = "1.19-SNAPSHOT"
 gradle-build-tools = "1.7.0"
 java = "25"
 modrinth-minotaur = "2.4.3"
 lombok = "9.4.0"
 kibu-hook-api = "1.5.0"
-kibu-hooks = "0.65.0+26.3"
-kibu-networking-api = "0.1.0+26.3"
+kibu-hooks = "0.65.0+26.4"
+kibu-networking-api = "0.1.0+26.4"
 kibu-config-api = "0.2.0"
-kibu-scheduler-api = "0.10.0+26.3"
-permission-api = "0.7.0"
-cloth-config = "26.3.158"
-modmenu = "21.0.0-beta.1"
-night-config = "3.8.1"
+kibu-scheduler-api = "0.10.0+26.4"
+cloth-config = "26.4.162"
+modmenu = "22.0.0-rc.1"
+night-config = "3.8.4"
 json = "20250107"
 
 [plugins]
@@ -34,7 +33,6 @@ kibu-hooks = { module = "work.lclpnet.mods.kibu:kibu-hooks", version.ref = "kibu
 kibu-networking-api = { module = "work.lclpnet.mods.kibu:kibu-networking-api", version.ref = "kibu-networking-api" }
 kibu-config-api = { module = "work.lclpnet.mods.kibu:kibu-config-api", version.ref = "kibu-config-api" }
 kibu-scheduler-api = { module = "work.lclpnet.mods.kibu:kibu-scheduler-api", version.ref = "kibu-scheduler-api" }
-permission-api = { module = "me.lucko:fabric-permissions-api", version.ref = "permission-api" }
 cloth-config = { module = "me.shedaniel.cloth:cloth-config-fabric", version.ref = "cloth-config" }
 modmenu = { module = "com.terraformersmc:modmenu", version.ref = "modmenu" }
 night-config-core = { module = "com.electronwill.night-config:core", version.ref = "night-config" }

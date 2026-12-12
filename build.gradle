@@ -86,7 +86,6 @@ dependencies {
     includeImpl(libs.kibu.networking.api)
     includeImpl(libs.kibu.config.api)
     includeImpl(libs.kibu.scheduler.api)
-    includeImpl(libs.permission.api)
 
     clientCompileOnly(libs.cloth.config) {
         exclude(group: libs.fabric.api.get().group)

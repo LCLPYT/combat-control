@@ -130,17 +130,16 @@ Some features, like `modernDamageValues`, don't work for individual players and 
 ### Permissions
 To execute those commands, **you need to be a server operator** (have OP) or have the corresponding permissions:
 
-| Feature                                       | Required permission                                      |
-|-----------------------------------------------|----------------------------------------------------------|
-| Use combat command                            | combat-control.command.combat                            |
-| Set combat features                           | combat-control.command.combat.set                        |
-| Set a combat feature                          | combat-control.command.combat.set.&lt;feature&gt;        |
-| Set a combat feature globally                 | combat-control.command.combat.set.global.&lt;feature&gt; |
-| Get combat features                           | combat-control.command.combat.get                        |
-| Get a combat feature (globally, individually) | combat-control.command.combat.get.&lt;feature&gt;        |
-| Set combat styles                             | combat-control.command.combat.style                      |
-| Set combat style globally                     | combat-control.command.combat.style.global               |
-
+| Feature                                       | Required permission                                       |
+|-----------------------------------------------|-----------------------------------------------------------|
+| Use combat command                            | combat-control:command.combat                             |
+| Set combat features                           | combat-control:command.combat.set                         |
+| Set a combat feature                          | combat-control:command.combat.set.&lt;feature&gt;         |
+| Set a combat feature globally                 | combat-control:command.combat.set.global.&lt;feature&gt;  |
+| Get combat features                           | combat-control:command.combat.get                         |
+| Get a combat feature (globally, individually) | combat-control:command.combat.get.&lt;feature&gt;         |
+| Set combat styles                             | combat-control:command.combat.style                       |
+| Set combat style globally                     | combat-control:command.combat.style.global                |
 
 ## Config
 You can configure all features in `config/combat-control/config.toml`.

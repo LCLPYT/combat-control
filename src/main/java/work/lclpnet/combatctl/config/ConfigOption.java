@@ -1,9 +1,14 @@
 package work.lclpnet.combatctl.config;
 
-import com.mojang.brigadier.arguments.*;
+import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
 import work.lclpnet.combatctl.cmd.ModTranslations;
@@ -42,19 +47,19 @@ public class ConfigOption {
         var type = field.getType();
 
         if (type == boolean.class) {
-            return Optional.of(BoolArgumentType.bool());
+            return Optional.of(BooleanArgument.bool());
         }
 
         if (type == double.class) {
-            return Optional.of(DoubleArgumentType.doubleArg());
+            return Optional.of(DoubleArgument.doubleArg());
         }
 
         if (type == int.class) {
-            return Optional.of(IntegerArgumentType.integer());
+            return Optional.of(IntegerArgument.integer());
         }
 
         if (type.isEnum()) {
-            return Optional.of(StringArgumentType.word());
+            return Optional.of(StringArgument.word());
         }
 
         return Optional.empty();
@@ -64,13 +69,13 @@ public class ConfigOption {
         Class<?> type = field.getType();
 
         if (type.isEnum()) {
-            return (context, builder) -> {
+            return SuggestionProviders.serverOnly((server, context, builder) -> {
                 for (Field typeField : type.getFields()) {
                     builder.suggest(typeField.getName());
                 }
 
                 return builder.buildFuture();
-            };
+            });
         }
 
         return null;
@@ -80,19 +85,19 @@ public class ConfigOption {
         var type = field.getType();
 
         if (type == boolean.class) {
-            return BoolArgumentType.getBool(ctx, name);
+            return BooleanArgument.getBool(ctx, name);
         }
 
         if (type == double.class) {
-            return DoubleArgumentType.getDouble(ctx, name);
+            return DoubleArgument.getDouble(ctx, name);
         }
 
         if (type == int.class) {
-            return IntegerArgumentType.getInteger(ctx, name);
+            return IntegerArgument.getInteger(ctx, name);
         }
 
         if (type.isEnum()) {
-            String strVal = StringArgumentType.getString(ctx, name);
+            String strVal = StringArgument.getString(ctx, name);
 
             for (Field typeField : type.getFields()) {
                 if (!typeField.getName().equals(strVal)) continue;

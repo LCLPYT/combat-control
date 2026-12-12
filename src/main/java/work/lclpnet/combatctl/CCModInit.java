@@ -12,13 +12,13 @@ import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import work.lclpnet.combatctl.api.CombatControl;
+import work.lclpnet.combatctl.cmd.CCPermissions;
 import work.lclpnet.combatctl.cmd.CombatCommand;
 import work.lclpnet.combatctl.cmd.ModTranslations;
 import work.lclpnet.combatctl.config.CombatControlConfig;
 import work.lclpnet.combatctl.impl.*;
 import work.lclpnet.combatctl.network.CombatControlNetworking;
 import work.lclpnet.combatctl.type.CombatControlServer;
-import work.lclpnet.combatctl.type.StaticCombatControlContext;
 import work.lclpnet.kibu.config.ConfigManager;
 
 import java.nio.file.Path;
@@ -59,12 +59,12 @@ public class CCModInit implements ModInitializer {
 			PingHandler.get(server).destroy();
         });
 
-		ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+		ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, _) -> {
 			var control = CombatControl.get(newPlayer.level().getServer());
 			control.copyData(oldPlayer, newPlayer);
 		});
 
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+		ServerPlayConnectionEvents.JOIN.register((handler, _, server) -> {
 			var control = CombatControl.get(server);
 
 			ServerPlayer player = handler.player;
@@ -76,7 +76,9 @@ public class CCModInit implements ModInitializer {
 
 		new CreativeInventoryHandler().init();
 
-		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment)
+		CCPermissions.register();
+
+		CommandRegistrationCallback.EVENT.register((dispatcher, _, _)
 				-> new CombatCommand(translations, configManager).register(dispatcher));
 
 		LOGGER.info("Initialized.");
@@ -101,10 +103,6 @@ public class CCModInit implements ModInitializer {
 	 */
 	public static Identifier identifier(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
-	}
-
-	public static String permission(String suffix) {
-		return MOD_ID + "." + suffix;
 	}
 
 	public static Optional<ConfigManager<CombatControlConfig>> configManager() {

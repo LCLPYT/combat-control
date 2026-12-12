@@ -8,15 +8,16 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import it.unimi.dsi.fastutil.Pair;
-import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.PermissionLevel;
 import org.jetbrains.annotations.Nullable;
 import work.lclpnet.combatctl.api.CombatControl;
 import work.lclpnet.combatctl.api.CombatStyle;
@@ -34,12 +35,11 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
-import static me.lucko.fabric.api.permissions.v0.Permissions.require;
 import static net.minecraft.ChatFormatting.ITALIC;
 import static net.minecraft.ChatFormatting.YELLOW;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
-import static work.lclpnet.combatctl.CCModInit.permission;
+import static work.lclpnet.combatctl.cmd.CCPermissions.require;
 
 public class CombatCommand {
 
@@ -79,11 +79,11 @@ public class CombatCommand {
 
     public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(literal("combat")
-                .requires(require(permission("command.combat"), PermissionLevel.GAMEMASTERS))
+                .requires(require("command.combat"))
                 .then(thenEach(literal("set")
-                        .requires(require(permission("command.combat.set"), PermissionLevel.GAMEMASTERS)), options, inst -> inst.option().argumentType()
+                        .requires(require("command.combat.set")), options, inst -> inst.option().argumentType()
                         .map(arg -> literal(inst.option().field().getName())
-                                .requires(require(permission("command.combat.set." + inst.option().field().getName()), PermissionLevel.GAMEMASTERS))
+                                .requires(require("command.combat.set." + inst.option().field().getName()))
                                 .then(thenIf(argument(VALUE_NAME, arg)
                                                 .suggests(inst.option().suggestions())
                                                 .executes(ctx -> setGlobalOpt(ctx, inst)),
@@ -91,24 +91,24 @@ public class CombatCommand {
                                         argument("targets", EntityArgument.players())
                                                 .executes(ctx -> setOpt(ctx, inst)))))))
                 .then(thenEach(literal("get")
-                        .requires(require(permission("command.combat.get"), PermissionLevel.GAMEMASTERS)), options, inst -> Optional.of(thenIf(
+                        .requires(require("command.combat.get")), options, inst -> Optional.of(thenIf(
                         literal(inst.option().field().getName())
-                                .requires(require(permission("command.combat.get." + inst.option().field().getName()), PermissionLevel.GAMEMASTERS))
+                                .requires(require("command.combat.get." + inst.option().field().getName()))
                                 .executes(ctx -> getGlobalOpt(ctx, inst)),
                         inst.option().srcClass() == PlayerConfig.class,
                         argument("target", EntityArgument.player())
                                 .executes(ctx -> getOpt(ctx, inst))))))
                 .then(literal("style")
-                        .requires(require(permission("command.combat.style"), PermissionLevel.GAMEMASTERS))
+                        .requires(require("command.combat.style"))
                         .then(argument("style", IdentifierArgument.id())
-                                .suggests(CombatCommand::suggestStyles)
+                                .suggests(SuggestionProviders.serverOnly(CombatCommand::suggestStyles))
                                 .executes(this::applyGlobalStyle)
                                 .then(argument("targets", EntityArgument.players())
                                         .executes(this::applyStyle)))));
     }
 
     private int applyGlobalStyle(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        if (!Permissions.check(ctx.getSource(), permission("command.combat.style.global"), PermissionLevel.GAMEMASTERS)) {
+        if (CCPermissions.isMissingPermission(ctx.getSource(), "command.combat.style.global")) {
             ctx.getSource().sendFailure(missingPermission);
             return 0;
         }
@@ -165,7 +165,7 @@ public class CombatCommand {
         ConfigOption opt = inst.option();
         String name = opt.field().getName();
 
-        if (!Permissions.check(ctx.getSource(), permission("command.combat.set.global." + name), PermissionLevel.GAMEMASTERS)) {
+        if (CCPermissions.isMissingPermission(ctx.getSource(), "command.combat.set.global." + name)) {
             ctx.getSource().sendFailure(missingPermission);
             return 0;
         }
@@ -282,7 +282,7 @@ public class CombatCommand {
         };
     }
 
-    private static CompletableFuture<Suggestions> suggestStyles(CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {
+    private static CompletableFuture<Suggestions> suggestStyles(MinecraftServer server, CommandContext<? extends SuggestionContext> ctx, SuggestionsBuilder builder) {
         CombatStyles.registry().keySet().stream()
                 .map(Identifier::toString)
                 .forEach(builder::suggest);

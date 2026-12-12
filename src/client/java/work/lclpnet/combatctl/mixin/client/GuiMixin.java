@@ -1,7 +1,6 @@
 package work.lclpnet.combatctl.mixin.client;
 
 import net.minecraft.client.AttackIndicatorStatus;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -32,7 +31,7 @@ public abstract class GuiMixin {
             method = "extractCrosshair",
             at = @At("HEAD")
     )
-    public void combatControl$beforeRenderCrossHair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void combatControl$beforeRenderCrossHair(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (combatAbilities.attackCooldown) return;
 
         // functionality from GoldenAgeCombat
@@ -47,7 +46,7 @@ public abstract class GuiMixin {
             method = "extractCrosshair",
             at = @At("TAIL")
     )
-    public void combatControl$afterRenderCrossHair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void combatControl$afterRenderCrossHair(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         // functionality from GoldenAgeCombat
         if (attackIndicator != null) {
             minecraft.options.attackIndicator().set(attackIndicator);
@@ -59,7 +58,7 @@ public abstract class GuiMixin {
             method = "extractItemHotbar",
             at = @At("HEAD")
     )
-    public void combatControl$beforeRenderHotBar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void combatControl$beforeRenderHotBar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (combatAbilities.attackCooldown) return;
 
         // functionality from GoldenAgeCombat
@@ -74,7 +73,7 @@ public abstract class GuiMixin {
             method = "extractItemHotbar",
             at = @At("TAIL")
     )
-    public void combatControl$afterRenderHotBar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void combatControl$afterRenderHotBar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         // functionality from GoldenAgeCombat
         if (attackIndicator != null) {
             minecraft.options.attackIndicator().set(attackIndicator);

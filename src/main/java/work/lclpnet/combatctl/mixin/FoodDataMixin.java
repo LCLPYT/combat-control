@@ -70,10 +70,10 @@ public abstract class FoodDataMixin {
         }
         ServerLevel world = player.level();
         boolean flag = world.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION);
-        if (flag && this.foodLevel >= 18 && player.isHurt()) {
+        if (flag && this.foodLevel >= 18 && player.canHealNaturally()) {
             ++this.tickTimer;
             if (this.tickTimer >= 80) {
-                player.heal(1.0F);
+                player.healNaturally(1.0F);
                 this.addExhaustion(3.0F);
                 this.tickTimer = 0;
             }

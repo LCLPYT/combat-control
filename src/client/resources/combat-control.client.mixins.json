@@ -19,6 +19,6 @@
     "ItemStackRenderStateAccessor",
     "MinecraftMixin",
     "PlayerMixin",
-    "SnowballMixin"
+    "ThrowableBallProjectileMixin"
   ]
 }

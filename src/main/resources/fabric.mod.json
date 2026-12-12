@@ -40,7 +40,6 @@
 		"minecraft": "~${minecraft_compat}",
 		"java": ">=${java_version}",
 		"fabric-api": "*",
-		"fabric-permissions-api-v0": "*",
 		"kibu-hook-api": "*",
 		"kibu-hooks": ">=0.60.0",
 		"kibu-networking-api": "*",

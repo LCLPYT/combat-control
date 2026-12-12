@@ -28,7 +28,7 @@ import work.lclpnet.combatctl.config.PlayerConfig;
 public abstract class FishingHookMixin {
 
     @Shadow @Nullable public abstract Player getPlayerOwner();
-    @Shadow @Final private net.minecraft.util.RandomSource syncronizedRandom;
+    @Shadow @Final private net.minecraft.util.RandomSource synchronizedRandom;
 
     @Inject(
             method = "onHitEntity",
@@ -112,9 +112,9 @@ public abstract class FishingHookMixin {
 
         double len = Math.sqrt(vx * vx + vz * vz + vy * vy);
 
-        vx = (vx / len + syncronizedRandom.nextGaussian() * 0.0075D * amplifier) * strength;
-        vz = (vz / len + syncronizedRandom.nextGaussian() * 0.0075D * amplifier) * strength;
-        vy = (vy / len + syncronizedRandom.nextGaussian() * 0.0075D * amplifier) * strength;
+        vx = (vx / len + synchronizedRandom.nextGaussian() * 0.0075D * amplifier) * strength;
+        vz = (vz / len + synchronizedRandom.nextGaussian() * 0.0075D * amplifier) * strength;
+        vy = (vy / len + synchronizedRandom.nextGaussian() * 0.0075D * amplifier) * strength;
 
         Vec3 vel = new Vec3(vx, vz, vy);
         self.setDeltaMovement(vel);
