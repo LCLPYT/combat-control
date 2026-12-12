@@ -178,7 +178,7 @@ To get started, add the following repository to your gradle build script:
 ```groovy
 repositories {
     maven {
-        url "https://repo.lclpnet.work/repository/internal"
+        url "https://repo.lclpnet.work/releases"
     }
 }
 ```
