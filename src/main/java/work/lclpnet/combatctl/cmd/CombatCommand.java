@@ -2,9 +2,11 @@ package work.lclpnet.combatctl.cmd;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.ArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import it.unimi.dsi.fastutil.Pair;
@@ -84,8 +86,7 @@ public class CombatCommand {
                         .requires(require("command.combat.set")), options, inst -> inst.option().argumentType()
                         .map(arg -> literal(inst.option().field().getName())
                                 .requires(require("command.combat.set." + inst.option().field().getName()))
-                                .then(thenIf(argument(VALUE_NAME, arg)
-                                                .suggests(inst.option().suggestions())
+                                .then(thenIf(suggestsIfPresent(argument(VALUE_NAME, arg), inst.option().suggestions())
                                                 .executes(ctx -> setGlobalOpt(ctx, inst)),
                                         inst.option().srcClass() == PlayerConfig.class,
                                         argument("targets", EntityArgument.players())
@@ -253,6 +254,17 @@ public class CombatCommand {
         }
 
         return parent;
+    }
+
+    private static <S, T> RequiredArgumentBuilder<S, T> suggestsIfPresent(
+            RequiredArgumentBuilder<S, T> builder,
+            @Nullable SuggestionProvider<S> suggestions
+    ) {
+        if (suggestions != null) {
+            builder.suggests(suggestions);
+        }
+
+        return builder;
     }
 
     private static <S, B extends ArgumentBuilder<S, B>> B thenIf(B parent, boolean cond, ArgumentBuilder<S, ?> child) {
